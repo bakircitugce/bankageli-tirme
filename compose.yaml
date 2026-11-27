@@ -1,0 +1,190 @@
+# Constat — tek komutla çalıştırma (T-12 a). Depo kökünde:
+#
+#     docker compose up --build
+#
+# Tarayıcı: http://localhost:5290 · ilk giriş bilgisi (kullanıcı adı ve şifre) bu pencerede, "Constat hazır" kutusunda yazılır.
+# Durdur: Ctrl+C ya da docker compose down (veri kalır) · Verileri de sil: docker compose down -v
+# Yedek: docker compose run --rm yedek al (./yedekler klasörüne; `down -v` yedekleri silmez) · geri yükleme aşağıda, "yedek" hizmetinde
+#
+# Şifreler ilk açılışta rastgele üretilir (kutu/sirlar.py) ve birimlerde kalır; depoya girmez. Bütün özellikler açık gelir.
+# 🔴 T-12 b: iki sır birimi. "sirlar" veritabanının süper şifresini tutar ve arka uca BAĞLANMAZ; arka uç yalnız "uygulama-sirri"ni
+# görür ve veritabanına sınırlı hesapla bağlanır (yalıtımı atlayamaz). Şemayı ve hesabı "kurulum" hizmeti kurar; başarısızsa arka uç açılmaz.
+# 🔴 Ad "constat-uygulama": geliştirme veritabanı kutusunun adı "constat" (kutu/compose.yaml); aynı ad ona dokunurdu.
+name: constat-uygulama
+
+x-arka-uc-imaji: &arka-uc-imaji
+  build:
+    context: .
+    dockerfile: kutu/arka-uc.Dockerfile
+    target: calisma  # T-18: son aşama paket; "deneme" aşaması (testler) pakete girmez. T-40: pakette uygulama makine koduna derlenmiş
+                     # tek modül (okunur kaynak kodu yok); ilk yapım derleme için birkaç dakika sürer
+  image: constat-arka-uc:yerel
+  # T-43 (K-74): kutular salt okunur — program çalışırken dosyaları değiştirilemez (teslim paketinde ayrıca mühür denetlenir); yazılan
+  # yerler yalnız birimler (sırlar, yedekler) ve bellekteki /tmp
+  read_only: true
+  tmpfs:
+    - /tmp
+
+services:
+  sirlar:
+    <<: *arka-uc-imaji
+    command: ["python", "/kutu/sirlar.py"]
+    volumes:
+      - sirlar:/sirlar
+      - uygulama-sirri:/uygulama-sirri
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: constat
+      POSTGRES_USER: constat
+      POSTGRES_PASSWORD_FILE: /sirlar/db_sifresi
+    volumes:
+      - veritabani:/var/lib/postgresql/data
+      - sirlar:/sirlar:ro
+    depends_on:
+      sirlar:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U constat -d constat"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    restart: unless-stopped
+
+  kurulum:
+    <<: *arka-uc-imaji
+    command: ["python", "/kutu/kurulum.py"]
+    user: "0"  # ./yedekler bilgisayarın klasörü (güncelleme öncesi yedek): Linux'ta kök olmayan kullanıcı oraya yazamaz
+    environment:
+      ILK_YONETICI_KULLANICI: yonetici
+      ILK_YONETICI_SIFRE: ${CONSTAT_ILK_SIFRE:-}
+    volumes:
+      - sirlar:/sirlar:ro
+      - uygulama-sirri:/uygulama-sirri:ro
+      - ./yedekler:/yedekler
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Yedek aracı (T-12 b) — `docker compose up` bunu başlatmaz; elle çalıştırılır:
+  #     docker compose run --rm yedek al                                   yedek alır ve geri yükleyerek doğrular (./yedekler)
+  #     docker compose run --rm yedek liste
+  #     docker compose run --rm yedek dogrula DOSYA                        (DOSYA: listedeki dosya adı)
+  #     docker compose stop arka-uc
+  #     docker compose run --rm yedek geri-yukle DOSYA --onayla            ardından: docker compose up -d
+  yedek:
+    <<: *arka-uc-imaji
+    profiles: ["araclar"]
+    entrypoint: ["python", "/kutu/yedek.py"]
+    user: "0"
+    volumes:
+      - sirlar:/sirlar:ro
+      - uygulama-sirri:/uygulama-sirri:ro
+      - ./yedekler:/yedekler
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Otomatik yedek (T-12 c; K-25) — hep çalışır: günde bir yedek (bilgisayar o gün kapalıysa açılınca), "Şimdi yedek al" istekleri,
+  # ikinci yere kopya (yalnız şifreli yedek), saklama kuralı (14 gün günlük, 12 ay aylık). İkinci yer (harici disk, ağ klasörü ya da bulut
+  # klasörü) kurulumda bir kez gösterilir: depo kökündeki .env dosyasına   CONSTAT_IKINCI_YER=D:\ConstatYedek   satırı, sonra
+  # docker compose up -d (compose .env'i kendiliğinden okur). Gösterilmezse yedekler yalnız ./yedekler'de durur ve Yedekler sayfası
+  # uyarır. Bu hizmet süper şifreyi görür (yedek bütün satırları okur).
+  yedekci:
+    <<: *arka-uc-imaji
+    entrypoint: ["python", "/kutu/yedekci.py"]
+    user: "0"
+    restart: unless-stopped
+    environment:
+      IKINCI_YER_GOSTERILDI: ${CONSTAT_IKINCI_YER:+evet}
+    volumes:
+      - sirlar:/sirlar:ro
+      - uygulama-sirri:/uygulama-sirri:ro
+      - ./yedekler:/yedekler
+      - ${CONSTAT_IKINCI_YER:-./yedekler-ikinci-yer-gosterilmedi}:/ikinci-yer
+    depends_on:
+      kurulum:
+        condition: service_completed_successfully
+
+  arka-uc:
+    <<: *arka-uc-imaji
+    environment:
+      CONSTAT_ADRES: http://localhost:5290
+      ILK_YONETICI_KULLANICI: yonetici
+      ILK_YONETICI_SIFRE: ${CONSTAT_ILK_SIFRE:-}
+      OTURUM_CEREZ_GUVENLI: "false"
+      MIZAN_ICE_AKTARMA: "true"
+      EFATURA_OKUMA: "true"
+      KAYIT_ONERISI: "true"
+      ONAY_KUYRUGU: "true"
+      EKSTRE_OKUMA: "true"
+      EKSTRE_PDF: "true"
+      BANKA_ESLESTIRME: "true"
+      DEFTER_ICE_AKTARMA: "true"
+      KAYIT_DONEMI: "true"
+      LUCA_AKTARIM: "true"
+      Z_RAPORU_OKUMA: "true"
+      DEFTER_RAPORLARI: "true"
+      ALIS_HESAP_GECMISI: "true"
+      DOVIZLI_ONERI: "true"
+      BANKA_CARI_ESLESTIRME: "true"
+      BANKA_FATURA_NUMARASI: "true"  # T-9 c ikinci kısım (1)-(3): gerçek veride ölçüldü (22.11 kapanış ölçümü)
+      BANKA_ELLE_CARI: "true"
+      BANKA_KARSI_HESAP: "true"
+      BANKA_KESINTI_HESABI: "true"  # T-49 (K-82): gerçek defterle ölçüldü (25.11; eski kural 56 kesintide 4 yanlış hesap)
+      OLCUM_PANOSU: "true"
+      HESAP_PLANI_DEFTERDEN: "true"
+      TEVKIFAT_TABLOSU: "true"
+      TEVKIFAT_OGRENME: "true"  # T-26 b (K-61): gerçek veride ölçüldü (22.11; adlar varken öneri değişmedi, adsız benzetimde 360 ve KDV 7/7)
+      VERGI_OGRENME: "true"  # T-27 b (K-62): büro iki vergi türünü ayrı hesaba yazıyordu, program ana satıra katıyordu (22.11 ölçümü)
+      SEKTOR_SINIFLANDIRMA: "true"
+      SABIT_KIYMET: "true"
+      IADE_ONERISI: "true"
+      BANKA_FISI: "true"
+      GEC_FATURA: "true"
+      KDV_DURUMU: "true"
+      YEDEKLER: "true"
+      TEK_YUKLEME: "true"  # T-32: tek yükleme kutusu (Mehmet 22.11 "Ana koda al"; sahte veriyle tarayıcıda denendi)
+      TOPLU_YUKLEME: "true"  # T-50 (K-83): toplu fatura yükleme (Tuğçe 23.11 geri bildirimi, 4. madde; sahte veriyle tarayıcıda denendi)
+      ISLEME_MERKEZI: "true"  # T-51 (K-84): işleme merkezi — iki sütun, Standart / GİB görünümü (Tuğçe 23.11 taslağı; sahte veriyle denendi)
+      PANO: "true"  # T-53 (K-86): pano, birinci parça — menüde bekleyen sayısı, özette KDV ve vade, belgeyi büyütme / tam ekran / yazdırma
+      BUGUN_YAPILACAKLAR: "true"  # T-34: Bugün sayfasında yapılacaklar (Mehmet 22.11 "Ana koda al"; sahte veriyle tarayıcıda denendi)
+      OGRENILENLER: "true"  # T-35: mükellef sayfasında Öğrenilenler sekmesi (Mehmet 22.11 "Ana koda al"; sahte veriyle tarayıcıda denendi)
+      SOZLESME: "false"  # T-31: metin Mehmet'le kesinleşip bir hukukçuya gösterilince true
+    volumes:
+      - uygulama-sirri:/uygulama-sirri:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      kurulum:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8190/api/saglik', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  kapi:
+    build:
+      context: .
+      dockerfile: kutu/arayuz.Dockerfile
+    image: constat-kapi:yerel
+    read_only: true  # T-43: nginx yalnız bellekteki geçici klasörlere yazar
+    tmpfs:
+      - /var/cache/nginx
+      - /run
+      - /tmp
+    ports:
+      - "127.0.0.1:5290:80"
+    depends_on:
+      arka-uc:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  veritabani: {}
+  sirlar: {}
+  uygulama-sirri: {}

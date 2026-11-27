@@ -1,0 +1,68 @@
+BASLIK (sutun konumlariyla):
+  sutun 1 : 'SEKTOR KODU'
+  sutun 2 : 'SEKTOR TANIM'
+  sutun 3 : 'MESLEK KODU'
+  sutun 4 : 'MESLEK TANIM'
+  sutun 5 : 'NACE REV. 2.1 KODU '
+  sutun 6 : 'NACE REV.2.1 TANIM'
+  sutun 7 : None
+  sutun 8 : 'GÜNCEL'
+
+SOL TABLO (sektor-meslek-NACE) satir: 1534
+SAG TABLO (GUNCEL liste) satir: 2140
+
+SEKTORLER (11):
+   A | AĞAÇ İŞLERİ | meslek sayisi: 8
+   B | EĞLENCE, DİNLENME, ORGANİZASYON | meslek sayisi: 10
+   C | ELEKTRİK, ELEKTRONİK, BİLGİSAYAR | meslek sayisi: 17
+   D | GIDA, TARIM | meslek sayisi: 25
+   E | GİYİM, DERİ ÜRÜN, EV TEKSTİLİ, DOKUMA | meslek sayisi: 16
+   F | HEDİYELİK EŞYA, EĞİTİM, BASIM, FOTOĞRAF, ÇEŞİTLİ MALLAR | meslek sayisi: 22
+   G | KUAFÖR, BERBER, TEMİZLİK, SPOR, KOZMETİK, SAĞLIK | meslek sayisi: 17
+   H | METAL, OTOMOTİV, MAKİNE | meslek sayisi: 32
+   I | PAZAR, SEYYAR | meslek sayisi: 6
+   J | ULAŞTIRMA HİZMETLERİ | meslek sayisi: 16
+   K | YAPI SANATLARI | meslek sayisi: 15
+
+MESLEK sayisi: 184 | sol tabloda benzersiz NACE: 1534
+SAG tabloda benzersiz NACE: 2140
+Sol NACE kodlarinin sagda bulunma orani: 99.9 %
+Birden fazla meslege baglanan NACE kodu sayisi: 0 | ornek: []
+
+ORNEK MESLEKLER:
+   A.01 ('A', 'İkinci el eşya ticareti')
+   A.02 ('A', 'Kerestecilik')
+   A.03 ('A', 'Marangozluk')
+   D.17 ('D', 'Lokantacılık')
+   D.23 ('D', 'Tavukçuluk')
+   G.09 ('G', 'Kadın kuaförlüğü')
+
+SAG LISTEDE "tavuk"/"kümes"/"muhasebe" gecen kodlar:
+   46.23.02 | Canlı kümes hayvanları toptan ticareti
+   01.47.01 | Kümes hayvanlarının yetiştirilmesi (tavuk, hindi, ördek, kaz ve beç tavuğu vb.)
+   01.47.03 | Kümes hayvanlarından yumurta üretilmesi
+   10.11.01 | Etin işlenmesi ve saklanması (mezbahacılık) (kümes hayvanlarının eti hariç)
+   10.12.01 | Kümes hayvanları etlerinin üretimi (taze veya dondurulmuş) (yenilebilir sakatatları dahil)
+   10.12.02 | Kümes hayvanlarının kesilmesi, temizlenmesi veya paketlenmesi işi ile uğraşan mezbahaların faaliyetleri
+   10.12.03 | Kümes hayvanlarının yağlarının sofra yağına çevrilmesi
+   10.13.01 | Et ve kümes hayvanları etlerinden üretilen pişmemiş köfte vb. ürünlerin imalatı
+   10.13.02 | Et ve kümes hayvanları etlerinden üretilen sosis, salam, sucuk, pastırma, kavurma et, konserve et, salamura et
+   10.13.03 | Et ve sakatat unları imalatı (et ve kümes hayvanları etlerinden üretilen)
+   47.76.07 | Tezgahlar ve pazar yerleri vasıtasıyla canlı büyük ve küçükbaş hayvan, canlı kümes hayvanı, ev hayvanı ve yeml
+   46.32.02 | Et toptan ticareti (av hayvanları ve kümes hayvanları etleri hariç)
+   10.89.01 | Hazır çorba (geleneksel ve yöresel olarak imal edilenler dahil) ile hazır et suyu, balık suyu, tavuk suyu ve k
+   46.32.01 | Kümes hayvanları ve av hayvanları etlerinin toptan ticareti
+   17.23.06 | Kağıt veya mukavvadan ana niteliği bilgi içermeyen eğitim ve ticari kırtasiye malzemeleri imalatı (ajandalar, 
+   46.23.01 | Canlı hayvanların toptan ticareti (kümes hayvanları hariç)
+   47.76.05 | Canlı kümes hayvanlarının perakende ticareti
+   28.30.11 | Kümes hayvanı makineleri, arıcılık makineleri ve hayvan yemi hazırlama makinelerinin ve donanımlarının imalatı
+   33.12.18 | Büro ve muhasebe makinelerinin onarım ve bakımı (daktilo, yazar kasa, fotokopi makineleri, hesap makineleri, v
+   01.62.01 | Hayvan üretimini destekleyici olarak sürülerin güdülmesi, başkalarına ait hayvanların beslenmesi, kümeslerin t
+   01.62.02 | Hayvan üretimini destekleyici olarak sürü testi, kümes hayvanlarının kısırlaştırılması, yapay dölleme, vb. faa
+   49.41.05 | Kara yolu ile canlı hayvan taşımacılığı (çiftlik hayvanları, kümes hayvanları, vahşi hayvanlar vb.)
+   69.20.02 | Muhasebe ve defter tutma faaliyetleri
+   85.59.12 | Muhasebe eğitimi kurslarının faaliyeti
+
+Sag liste kod parca sayisi dagilimi: {3: 2140}
+Sag liste ilk 5: [('46.44.04', 'Cila ve krem (ayakkabı, mobilya, yer döşemesi, kaporta, cam veya metal için) toptan ticareti'), ('46.45.02', 'Sabun toptan ticareti (kişisel temizlik için)'), ('46.49.02', 'Spor malzemesi toptan ticareti'), ('47.27.09', 'Tezgahlar ve pazar yerleri vasıtasıyla yenilebilir katı ve sıvı yağ (tereyağı hariç) perakende ticareti (seyyar satıcılar hariç)'), ('01.42.09', 'Diğer sığır ve manda yetiştiriciliği (sütü için yetiştirilenler hariç)')]
+Sag liste son 5: [('98.10.01', 'Hanehalkları tarafından kendi kullanımlarına yönelik olarak üretilen ayrım yapılmamış mallar'), ('98.20.01', 'Hanehalkları tarafından kendi kullanımlarına yönelik olarak üretilen ayrım yapılmamış hizmetler'), ('99.00.15', 'Uluslararası örgütler ve temsilciliklerinin faaliyetleri'), ('66.13.02', 'Kendi adına menkul sermaye iradı faaliyetleri (temettü, banka faizi, iştirak kazançları vb. dahil; ücret geliri elde etme hariç)'), ('66.13.03', 'Ücret geliri elde etme faaliyetleri (huzur hakkı vb.)')]

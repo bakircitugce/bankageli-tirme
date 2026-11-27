@@ -1,0 +1,122 @@
+# Commit kimlikleri eşlemesi — 21.11.2026 akşam geçmiş temizliği
+
+GitHub'a göndermeden önce depo geçmişindeki tek gerçek mükellef adı (eski bir not dosyasında, bir dosya adının içinde) git-filter-repo
+ile değiştirildi. Bugünkü kod değişmedi (main'in ağaç özeti öncesiyle aynı), ama bütün commit kimlikleri değişti. Belgelerde (günlük,
+DURUM, görevler) geçen ESKİ kısa kimlikler aşağıdan yenisine çevrilir. Biçim: eski → yeni · tarih · konu.
+
+- 577d469 → 3e444a6 · 04.11.2026 01:09 · docs(durum): T-1 commit'i (3250cb8) ve sıradaki iş işlendi
+- eed80b2 → 3250cb8 · 04.11.2026 01:09 · feat(iskelet): T-1 proje iskeleti — arka uç, ekran, veritabanı, testler, rehber
+- 4c69a0a → 780cab8 · 04.11.2026 01:13 · docs(durum): main = 3e444a6, sıradaki iş T-2
+- 9eeecaa → e1c8003 · 04.11.2026 01:36 · feat(mizan): T-2 mizan içe aktarıcı — Excel okuyucu, hesap planı, düzen, bankalar, bulgular, API
+- 13eb905 → 2bf3d5d · 04.11.2026 01:50 · feat(mukellef): T-3 mükellef kartı — göç 0002, satır bazlı yalıtım, NACE referansı, kimlik sağlaması, mizan düzeni kartta
+- 83b76e4 → 22aa6c4 · 04.11.2026 02:09 · feat(arayuz): T-7a tasarım dili, kabuk, onay kuyruğu prototipi ve mükellef ekranları
+- 54119ca → 7d30bd3 · 04.11.2026 07:46 · docs(durum): main = 22aa6c4 (T-2, T-3, T-7a alındı), sıradaki iş
+- f57051e → 2701a6c · 04.11.2026 09:28 · feat(oturum): T-13 giriş, oturum ve roller — göç 0003, bcrypt şifre, HttpOnly çerezli kayan oturum, giriş kilidi, büro oturumdan, kullanıcı yönetimi
+- 897e6e3 → 1067812 · 04.11.2026 09:33 · docs(durum): main = 2701a6c (T-13 alındı), sıradaki iş
+- f924adb → 6c5fa57 · 04.11.2026 12:01 · feat(hesap): T-14 şifre değiştirme ve yönetici şifre sıfırlama — Hesabım sayfası, satır içi sıfırlama; bağlantı bağımlılığı işlemi cevaptan önce kaydeder
+- 4d00067 → fa244de · 04.11.2026 12:21 · feat(arayuz): T-15 arayüz premium geçişi — sakin lüks tasarım dili, gruplu ray, iskelet ve boş durumlar, Bugün özeti, mükellef araması, gruplu bulgular
+- 29186d4 → da1fb55 · 04.11.2026 12:22 · docs(durum): main = fa244de (T-14, T-15 alındı), sıradaki iş T-4
+- 2641b15 → 255813a · 04.11.2026 13:06 · feat(efatura): T-4 e-fatura / e-arşiv XML okuyucu — UBL-TR okuma, doğrulama, ZIP paketi, belgeler göçü 0004, mükellef kartında belgeler
+- 3370de2 → 516387e · 04.11.2026 13:07 · docs(durum): main = 255813a (T-4 alındı), sıradaki iş T-6
+- 94a7a4a → 1cdb9c0 · 04.11.2026 14:08 · feat(oneri): T-6 kayıt önerisi motoru v1 — mükellefin planından hesap seçimi, kodlu nedenler ve güven, değişmez kontroller, öğrenen kurallar (gölge → etkin), göç 0005, belge ayrıntısında önerilen kayıt ve kurallar ekranı
+- 6dfaf32 → 65e2612 · 04.11.2026 14:11 · fix(iskelet): .env.example şablonu depoya girsin — .gitignore'daki .env.* kuralına istisna
+- 28006d7 → d79413f · 04.11.2026 14:13 · docs(durum): main = 65e2612 (T-6 ve .env.example alındı), sıradaki iş T-7
+- 4ff65f5 → 65f0244 · 04.11.2026 15:01 · feat(onay): T-7 onay kuyruğu — onayla / düzelt / sonra, karar kayıt yazar, kurala geri bildirim ve kural adayı, cari eşlemesi, ölçüm; göç 0006; gerçek kuyruk ekranı, Bugün gerçek sayılar
+- edcefc6 → 950fbf6 · 04.11.2026 15:15 · docs(durum): main = 65f0244 (T-7 alındı), sıradaki iş T-5 ya da T-10
+- 2b87147 → 52a4bfa · 04.11.2026 16:12 · feat(ekstre): T-5 banka ekstresi (a: temel) — Excel/CSV hesap hareketleri ve MT940 okuma, doğrulama, IBAN → 102 eşlemesi, göç 0007, mükellef kartında ekstreler
+- 4569db3 → 29f0dc7 · 04.11.2026 16:46 · docs(durum): main = 52a4bfa (T-5 a alındı), sıradaki iş T-9 ya da T-10
+- ab458bb → 1bf9eb2 · 15.11.2026 20:36 · feat(eslestirme): T-9 banka eşleştirme (v1) — hareket ↔ fatura önerisi, toplu ödeme, POS / banka gideri / transfer, eşleşmeyenin nedeni, onayla / reddet / elle bağla; göç 0008; mükellef kartında Banka eşleştirme
+- 84486da → 6dc18a5 · 15.11.2026 20:51 · docs(durum): main = 1bf9eb2 (T-9 alındı), sıradaki iş gerçek veriden çıkan işler ya da T-10; görevler tablosunda T-5, T-6, T-7, T-9 "Main'de"
+- a7ffe04 → 391cd99 · 15.11.2026 21:22 · fix(efatura): T-4 b gerçek faturalarla uyum — vergi toplamı alt toplamlardan, kalem farkı uyarı ve kuruş toleransı; öneride satış belge toplamından, yuvarlama farkı, dövizli fatura öneri almaz
+- 36487c5 → c1130ca · 15.11.2026 21:24 · docs(durum): main = 391cd99 (T-4 b alındı), sıradaki iş gerçek veriden çıkan işler ya da T-10; Tuğçe'nin kodunu çalıştırma izni bekliyor
+- 9c6bfed → ce91c91 · 15.11.2026 22:06 · docs(durum): Tuğçe'nin kodu çalıştırılarak sınandı (937 test, gerçek pakette 192 fatura ve PDF dahil 3 ekstre), iş listesi, T-16 dövizli fatura, aktarım hedefleri Luca / Netsis / SAP
+- 406c351 → 8642f35 · 17.11.2026 23:57 · docs(arastirma): Tuğçe'nin uygulaması baştan sona okundu ve sahte veriyle çalıştırıldı (198 dosya; güçlü yanlar, 15 doğrulanmış eksik, Constat'la karşılaştırma); yeni hesapla devam notu, 15.11 günlüğünün kayıp son saati
+- f13e513 → 85f6630 · 17.11.2026 23:57 · docs(durum): ilk doğruluk ölçümü — önerilen kayıtlar yevmiye defteriyle karşılaştırıldı (15.11; birebir %54, yüksek güvende %97, en büyük eksik cari hesabı)
+- 7439f4b → 9dd2923 · 18.11.2026 00:34 · docs(aktarim): Tuğçe'nin cevapları — büro Luca kullanıyor, Luca fiş aktarım şablonu çözümlendi; dört ilke için T-17 ve K-20 (fiş tarihi, KDV dönemi, ters kayıt aktarımdan önce)
+- 2f6b318 → 0588deb · 18.11.2026 02:35 · docs(durum): 17–18.11 notları main'e alındı (düz ilerletme ce91c91 → 9dd2923); ana klasördeki aynı içerikli kopya doğrulanıp temizlendi
+- 8519df8 → 6237b7e · 18.11.2026 13:42 · feat(ekstre): PDF banka ekstresi — Yapı Kredi "Hesap Hareketleri" okuyucusu ve Parity'den PDF katmanı (T-5 b1; EKSTRE_PDF kapalı başlar)
+- a104959 → e5fd1dd · 18.11.2026 13:47 · docs(durum): T-5 b1 PDF ekstre main'e alındı (düz ilerletme 0588deb → 6237b7e)
+- 93d9cac → 590d3c3 · 18.11.2026 15:08 · feat(kutu): tek komutla çalıştırma — docker compose up --build ile veritabanı, arka uç ve ekran (T-12 a); GitHub öncesi gerçek veri izleri temizlendi
+- 078a4fb → aadeef5 · 18.11.2026 15:16 · docs(karar): K-23 ekran tek, Constat'ınki; Tuğçe'nin iyi fikirleri T-17 / T-18 / T-19'a; T-12 a main'e alındı (e5fd1dd → 590d3c3)
+- 07c36e6 → 3bad74a · 18.11.2026 15:17 · docs(gunluk): 18.11 15:08–15:17 — Tuğçe'nin arayüzü tartışması, T-12 a main'e alındı, K-23
+- 4d4a5a5 → 173e590 · 18.11.2026 16:17 · feat(cari): geçmiş yevmiye defterinden cari öğrenme — defter okuyucu, cari bulucu, mükellef kartında defter bölümü (T-20)
+- 06b47ce → 2ee3a44 · 18.11.2026 16:18 · docs(durum): T-20 cari hesap bulma main'e alındı (düz ilerletme 3bad74a → 173e590)
+- da2ecdf → 257d2ae · 18.11.2026 18:02 · docs(durum): T-17 dönem ve ters kayıt main'e alındı (düz ilerletme 2ee3a44 → b837efb)
+- f077e16 → b837efb · 18.11.2026 18:02 · feat(donem): fiş tarihi, KDV dönemi, dönem kilidi ve ters kayıt — onaylı kayıt artık yerinde değişmez (T-17, K-20)
+- 4bb79b2 → 94daf85 · 18.11.2026 18:20 · docs(durum): T-8 Luca aktarımı v1 main'e alındı (düz ilerletme 257d2ae → 1a0ce6a)
+- 8cf38d0 → 1a0ce6a · 18.11.2026 18:20 · feat(aktarim): Luca fiş aktarım dosyası — hazırla, iki yoldan doğrula, indir, "Luca'ya aldım" / iptal (T-8 v1)
+- 29afeb4 → 07d037d · 18.11.2026 19:18 · feat(goruntu): görüntüden okuma katmanı ve motoru — Tesseract kurulum paketinde, PDF / fotoğraf → satırlar, yön düzeltme (T-18 a)
+- fc416d0 → 0adc8dd · 18.11.2026 19:19 · docs(durum): T-18 a görüntüden okuma katmanı ve motoru main'e alındı (düz ilerletme 94daf85 → 07d037d)
+- 93dd054 → 0f417c6 · 18.11.2026 20:38 · docs(durum): T-21 a Z raporu main'e alındı (düz ilerletme 0adc8dd → 66145a6)
+- 9b29310 → 66145a6 · 18.11.2026 20:38 · feat(zraporu): Z raporu fotoğraftan — okuma, iki yoldan toplam kontrolü, müşavir tamamlar, kayıt önerisi ve Luca ZR (T-21 a)
+- 6c0ccf0 → 7fc7fba · 18.11.2026 21:02 · docs(durum): T-19 defter görünümleri main'e alındı (düz ilerletme 0f417c6 → 55f4cb3)
+- eb3bde7 → 55f4cb3 · 18.11.2026 21:02 · feat(rapor): yevmiye, mizan ve muavin görünümleri — onaylanan kayıtlardan, toplamlar iki yoldan (T-19)
+- 63d3eb3 → 9f74761 · 18.11.2026 21:14 · refactor(oneri): öneri veri tipleri motor.py'den model.py'ye — davranış değişmez
+- c444e81 → 6d7cb47 · 18.11.2026 21:54 · docs(durum): T-22 alışta mal / gider ayrımı main'e alındı (düz ilerletme 7fc7fba → 5de8ba4)
+- cd1a4fd → 5de8ba4 · 18.11.2026 21:54 · feat(oneri): alışta mal / gider ayrımı — satıcının geçmiş defterdeki alış hesabı (T-22)
+- 8d79836 → 88d39d7 · 18.11.2026 22:24 · docs(durum): T-16 dövizli fatura v1 main'e alındı (düz ilerletme 6d7cb47 → 57850ac)
+- 9de6517 → 57850ac · 18.11.2026 22:24 · feat(oneri): dövizli fatura v1 — faturadaki kurla TL kaydı önerisi, ekranda belgenin para birimi (T-16)
+- f3955a1 → 67f5a19 · 18.11.2026 22:30 · docs(durum): iş listesi 10 banka eşleştirme — ölçüm bulguları ve sıradaki adım (kod yok)
+- 55d1d5c → de21076 · 19.11.2026 00:28 · docs(durum): T-9 b banka hareketinin carisi main'e alındı
+- c216963 → 575921d · 19.11.2026 00:28 · feat(eslestirme): banka hareketinin carisi — açıklamadaki addan cari önerisi, ikinci açıklama sütunu (T-9 b)
+- a6cfa9c → fe23424 · 19.11.2026 01:07 · docs(durum): T-11 ölçüm panosu main'e alındı
+- 0b7d5a5 → f776094 · 19.11.2026 01:07 · feat(olcum): ölçüm panosu — değişmeden onay, yüksek güvende düzeltme, kalibrasyon hatası, süre; büro ve mükellef (T-11)
+- 23b5887 → 6aacb11 · 19.11.2026 03:07 · docs(durum): T-12 b güvenlik, yedek ve geri yükleme main'e alındı
+- c152948 → 6cbe6b9 · 19.11.2026 03:07 · feat(guvenlik): sınırlı veritabanı hesabı, uç taraması, doğrulanan yedek ve geri yükleme, güncelleme öncesi yedek (T-12 b)
+- fdae9ac → 4347c3f · 19.11.2026 08:35 · docs(durum): Tuğçe'ye sorular Mehmet'te; Luca sorusu en sona bırakıldı (kod yok)
+- 1b05f29 → ea9eb68 · 19.11.2026 08:37 · docs(durum): açık kararlar tek tek konuşulacak; sonra arayüz elden geçirilecek (kod yok)
+- b9d8542 → 7dfc396 · 19.11.2026 08:42 · docs(durum): tartışma 1 — şifreli yedek ve kurtarma kodu; uygulama kararlar bitince toplu (kod yok)
+- a835354 → 5eeb85c · 19.11.2026 09:20 · docs(karar): K-24 şifreli yedek — parola ve kurtarma kodu (kod yok)
+- 71768ef → 6cf7c5f · 19.11.2026 09:30 · docs(karar): K-25 günde bir otomatik yedek, iki yerde (kod yok)
+- 1359255 → e99413d · 19.11.2026 09:32 · docs(karar): K-26 geliştirme kurulumu da sınırlı hesapla (kod yok)
+- 3f0b1cc → 004f411 · 19.11.2026 09:34 · docs(karar): K-27 banka hareketinden kayıt önerisi (kod yok)
+- 1add001 → 17971ed · 19.11.2026 09:36 · docs(karar): K-28 elle cari bağlama ve fatura numarasından eşleştirme (kod yok)
+- 026d154 → c7767a8 · 19.11.2026 09:39 · docs(karar): K-29 öteki bankaların PDF ekstreleri — gerçek örnek geldikçe, sayımla (kod yok)
+- 7646b13 → cabebc0 · 19.11.2026 09:47 · docs(karar): K-30 iade faturası önerisi yapılır, dil modeli ertelenir (kod yok)
+- c4042cc → dafd438 · 19.11.2026 09:48 · docs(durum): dil modeli ertelendi ama unutulmayacak — ne zaman yeniden konuşulacağı yazıldı (kod yok)
+- 8a77cbf → c116c32 · 19.11.2026 09:53 · docs(karar): K-31 yöneticiye Yedekler sayfası, geri yükleme komutla (kod yok)
+- 313186e → f7122db · 19.11.2026 09:54 · docs(karar): K-32 Luca dışındaki programlar gerçek büro ve örnek gelince (kod yok)
+- 37ad91e → 67ed9c3 · 19.11.2026 09:57 · docs(karar): K-33 kabul denemesi en sonda; uygulama sırası ve yeni görevler (kod yok)
+- 00673b8 → 8ad83ca · 19.11.2026 09:59 · docs(durum): uygulama öncesi Tuğçe'den gelen bilgiler değerlendirilecek (kod yok)
+- 158eff8 → 5d818f2 · 19.11.2026 10:53 · docs(arastirma): Tuğçe'nin 19.11 cevapları gerçek veriyle karşılaştırıldı; çıkan düzeltmeler ve yeni işler (kod yok)
+- d9353e4 → 7054502 · 19.11.2026 12:02 · docs(karar): K-34 hesap planı bütün hesaplı mizan + geçmiş defter + açık uyarı; gelen ikinci mizan incelendi (kod yok)
+- a7913a8 → 94fa11b · 19.11.2026 12:15 · docs(karar): K-35 yeni cari kodu; iş listesine T-24 (hesap planı) ve T-25 (yeni cari kodu) eklendi (kod yok)
+- 6cdfc44 → a1aed34 · 19.11.2026 12:21 · docs(karar): K-36 tevkifatlı alış mükellef başına tevkifat tablosuyla; iş listesine T-26 (kod yok)
+- 8e084b3 → 59eb544 · 19.11.2026 12:29 · docs(karar): K-37 dövizli faturada TL tutarlar ödenecekten geriye; iş listesine T-16 b; ÖİV maddesi resmî metinden doğrulandı (kod yok)
+- c37c0ca → 14d41cb · 19.11.2026 12:31 · docs(karar): K-38 özel iletişim vergisi ayrı satıra; iş listesine T-27 (kod yok)
+- f8c954e → 4f567de · 19.11.2026 12:34 · docs(karar): K-39 geç gelen fatura kuralı; iş listesine T-17 b (kod yok)
+- 2b7bdf3 → e933c50 · 19.11.2026 12:37 · docs(karar): K-40 Z raporu çok sayfalı PDF ve çift satış uyarısı; iş listesine T-21 c; Tuğçe'ye sorular tek listede (kod yok)
+- b8e5b76 → 6fecb36 · 19.11.2026 12:42 · docs(karar): K-41 kur yoksa müşavir girer, K-42 hizmet sektöründe 740 kapalı başlar; iş listesine T-16 c ve T-22 b (kod yok)
+- 79cbfab → aba5e8d · 19.11.2026 12:44 · docs(karar): K-43 banka hareketinde karşı hesap geçmiş defterden öğrenilir (K-27 genişledi); T-9 c güncellendi (kod yok)
+- 325caed → d90a518 · 19.11.2026 12:47 · docs(karar): K-44 Netsis ikinci programın ilk adayı, K-32 değişmez (kod yok)
+- a296dd1 → 8863f90 · 19.11.2026 12:50 · docs(karar): K-45 iş sırası; uygulama Mehmet'in vereceği yeni bilgilerden sonra (kod yok)
+- 2e593c7 → dab5e64 · 19.11.2026 12:53 · docs(arastirma): ikinci dalga — tevkifatlı satış kalıbı mizanla doğrulandı, açık mizan incelendi, geç gelen faturada mal ve demirbaş cevabı (kod yok)
+- 262c217 → 62915be · 19.11.2026 12:56 · docs(karar): K-46 tevkifatlı satış da tevkifat tablosuyla (K-36 genişledi); T-26 güncellendi (kod yok)
+- cd305c8 → 6ac393d · 19.11.2026 12:58 · docs(karar): K-47 geç gelen fatura güncellendi ve sıranın sonuna alındı; yeni iş sırası (kod yok)
+- 809f68e → 7e2e82e · 19.11.2026 13:11 · docs(arastirma): e-postadaki kural kaynak ve çözümleme — sektöre göre sınıflandırma, sabit kıymet, ay sonu KDV; yasal doğrulama ve ölçüm (kod yok)
+- 8218bf8 → 3878d3a · 19.11.2026 13:12 · docs(arastirma): Tuğçe'ye sorular listesi yeniden düzenlendi (sorular, teyitler, örnek dosyalar, en sona bırakılanlar)
+- b9e3884 → bb6d10f · 19.11.2026 13:14 · docs(karar): K-48 alış faturası sektöre göre sınıflandırılır, önce dil modelsiz dört adım; iş listesine T-28 (kod yok)
+- d951e79 → 752fdfe · 19.11.2026 13:16 · docs(karar): K-49 sabit kıymet — aday bul, hesapla, bilemediğini sor; iş listesine T-29 (kod yok)
+- c8d8a8c → 5374577 · 19.11.2026 13:19 · docs(karar): K-50 ay sonu KDV durumu büro geneli sayfa, program e-posta göndermez; iş listesine T-30 (kod yok)
+- 4b928d9 → 22464d9 · 19.11.2026 13:21 · docs(karar): K-51 iş sırası e-postadaki üç işle güncellendi; uygulama Mehmet'in son konuşmasını bekliyor (kod yok)
+- 7674e95 → 34391b2 · 19.11.2026 13:22 · docs(gunluk): Tuğçe'ye sorulacakların kısa hâli Mehmet'e verildi (kod yok)
+- cdb4eed → cdc3a34 · 19.11.2026 14:31 · fix(oneri): yeni cari kodu doğru basamakta, iki firmaya aynı kod yok, onayda kapı, Luca dosyasında yeni hesap listesi (T-25)
+- 00f8ad1 → 2c006c8 · 19.11.2026 14:32 · docs(durum): T-25 main'de (cdc3a34); sıradaki 2. adım Z raporunda çok sayfalı PDF
+- c608389 → 44b26d5 · 19.11.2026 14:40 · docs(arastirma): müşavirin 14:00 cevapları işlendi — Z + fatura, küçük demirbaş, KDV raporu yok, açık mizan, tevkifat örneği (kod yok)
+- d8a947e → 74a10bf · 19.11.2026 15:08 · docs(durum): T-21 c ilk kısım hazır ama commit edilmedi (kullanım sınırı); kalanlar yazıldı (kod yok)
+- 32ec2a3 → 4cfb4fc · 21.11.2026 12:38 · fix(zraporu): çok sayfalı PDF'in her sayfası ayrı Z raporu — eskiden yalnız ilk sayfa okunuyordu (T-21 c, ilk kısım)
+- 96ba4e5 → 8cff582 · 21.11.2026 13:09 · feat(mizan): hesap planı — yalnız bakiyeli mizan tanınır, plan geçmiş defterle tamamlanır, bekleyen öneriler yeni planla yenilenir (T-24)
+- 7e901d6 → ac2f549 · 21.11.2026 13:31 · feat(oneri): tevkifatlı alış ve satış mükellefin tevkifat tablosuyla — KDV iki satır, 360 orana göre, matrah koda göre, 136 / 392 (T-26)
+- 35d2801 → d32c568 · 21.11.2026 13:48 · fix(oneri): özel iletişim vergisi gider satırına eklenmez — ayrı satırda 689'un kırılımına; 4081'in adı düzeltildi (T-27)
+- a3f31c8 → 726ef83 · 21.11.2026 14:34 · feat(oneri): alış kalemi mükellefin faaliyet konusuna göre — kartta yan faaliyet kodları, faaliyet konusundaki alış mal, hizmet 740 / imalat 150 (T-28)
+- 251f6da → 58a9cda · 21.11.2026 14:52 · feat(oneri): sabit kıymet — demirbaşta yıl sınırının altı gider, üstü sabit kıymet; onay ekranında üç soru, resmî listeden faydalı ömür (T-29)
+- c6edc9a → 6813fc1 · 21.11.2026 15:20 · feat(oneri): dövizli faturada TL tutarlar ödenecekten geriye (K-37); faturada kur yoksa müşavir kur girer (T-16 b, T-16 c)
+- 801ede4 → bbe0da5 · 21.11.2026 15:37 · feat(oneri): iade faturası için öneri — satıştan iade ve alıştan iade kalıbı, hesaplar planın adlarından, iade edilen fatura gösterilir (T-23)
+- 80e0fdc → e956a16 · 21.11.2026 16:06 · feat(eslestirme): onaylanan banka eşleşmelerinden gün başına banka fişi önerisi — onay kuyruğu, Luca (T-9 c ilk kısım)
+- a679930 → 4019d28 · 21.11.2026 16:28 · feat(zraporu): aynı gün Z + satış faturası uyarısı iki öneride; tek fotoğrafta birden çok rapor uyarısı (T-21 c (2)(3))
+- ae9f537 → 7a2593b · 21.11.2026 16:53 · feat(ekstre): okunamayan PDF ekstreler bankasıyla sayılır, ölçüm panosunda bankaya göre (T-5 c)
+- 507c2c1 → f3e089b · 21.11.2026 17:18 · feat(onay): geç gelen alış faturasında satırlar kurala göre yeniden kurulur — gider ve mal 689'a, süresi geçmiş KDV de (T-17 b)
+- f6092f1 → a97d31c · 21.11.2026 17:31 · feat(kdv): ay sonu KDV durumu hesabı — mükellef başına hesaplanan, indirilecek, sorumlu sıfatıyla, devreden, fark (T-30 ilk kısım)
+- 2991a4f → f80d4eb · 21.11.2026 18:35 · feat(yedek): yedek parolayla şifreli, günde bir kendiliğinden alınır, ikinci yere kopyalanır; yöneticiye Yedekler sayfası (T-12 c)
+- e84decb → fbda847 · 21.11.2026 18:36 · docs: DURUM başlığı ve sıradaki iş — K-51 sırası tamam (21.11)
+- 0720938 → 2d09465 · 21.11.2026 18:54 · docs: GitHub öncesi tarama — geçmişte gerçek firma adları, lisans notu yok (21.11)

@@ -1,0 +1,13 @@
+# Güncel kaynak sürümü 5291 kapısında, müşteri paketinin yanında çalıştırmak için.
+# Proje adı 'constat-uygulama' (müşteri paketi 'constat-paket'ten ayrı) → verileri ayrıdır, birbirine dokunmaz.
+services:
+  kapi:
+    ports: !override
+      - "127.0.0.1:5291:80"
+  arka-uc:
+    environment:
+      CONSTAT_ADRES: http://localhost:5291
+      TOPLU_ONAY: "true"  # T-57 (Faz 1): toplu onay ucu açık. UI klasik liste görünümünde görünür.
+      ISLEME_MERKEZI: "false"  # Demo: toplu onay + onay kutuları klasik listede görünsün diye geçici kapalı (geri almak için bu satırı sil).
+      GELIR_TABLOSU: "true"  # T-58 (Faz 2): Defterler'de gelir tablosu sekmesi (canlı mizanın 6xx akışlarından).
+      BILANCO: "true"  # T-59 (Faz 2): Defterler'de bilanço sekmesi (yüklü mizanın yaprak bakiyelerinden; mizan yoksa "yükle").

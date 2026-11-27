@@ -1,0 +1,40 @@
+CONSTAT — TELİF HAKKI VE KULLANIM NOTU
+
+Telif hakkı © 2026 Geliştirici. Tüm hakları saklıdır.
+
+Constat yazılımı (kaynak kodu, derlenmiş ve paketlenmiş hâli, tasarımı, ekranları, belgeleri ve adı dahil)
+Geliştirici'nin eseridir ve 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile korunur.
+
+Geliştirici'nin yazılı izni olmadan yazılımın tamamı ya da herhangi bir parçası kopyalanamaz, çoğaltılamaz,
+değiştirilemez, başka bir yazılıma eklenemez, dağıtılamaz, yayımlanamaz, satılamaz, kiralanamaz, ödünç verilemez;
+kodu çözülemez, tersine mühendislik yapılamaz; lisans ve koruma önlemleri aşılamaz.
+
+Yazılım yalnız Geliştirici'nin verdiği lisans anahtarıyla, kullanım sözleşmesi kabul edilerek ve o sözleşmenin
+sınırları içinde kullanılabilir. Bu not hiçbir kullanım hakkı ya da açık kaynak lisansı vermez.
+
+Yazılımın kullandığı üçüncü taraf açık kaynak bileşenler (ör. React, FastAPI, PostgreSQL, Tesseract) kendi
+lisanslarına tabidir; bu not onlara uygulanmaz. LGPL lisanslı bileşenleri (ör. psycopg) değiştirmek ve bu
+değişikliklerin hatalarını ayıklamak için gereken ölçüde tersine mühendislik bu notla yasaklanmış sayılmaz;
+bileşenlerin listesi ve lisansları UCUNCU-TARAF-LISANSLARI.txt dosyasındadır.
+
+---
+
+CONSTAT — COPYRIGHT AND USE NOTICE
+
+Copyright © 2026 Geliştirici. All rights reserved.
+
+The Constat software (including its source code, compiled and packaged forms, design, screens, documents and name)
+is the work of Geliştirici (the Developer) and is protected under Turkish Law No. 5846 on Intellectual and Artistic
+Works.
+
+Without the Developer's prior written permission, no part of the software may be copied, reproduced, modified,
+merged into other software, distributed, published, sold, rented or lent; decompiled or reverse engineered; nor may
+its license and protection measures be circumvented.
+
+The software may be used only with a license key issued by the Developer, after accepting the user agreement, and
+within the limits of that agreement. This notice grants no right of use and no open-source license.
+
+Third-party open-source components used by the software (e.g. React, FastAPI, PostgreSQL, Tesseract) are subject to
+their own licenses; this notice does not apply to them. Modifying LGPL-licensed components (e.g. psycopg), and
+reverse engineering to the extent necessary to debug such modifications, are not prohibited by this notice; the
+components and their licenses are listed in UCUNCU-TARAF-LISANSLARI.txt.

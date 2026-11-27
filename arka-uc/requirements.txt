@@ -1,0 +1,24 @@
+# Çalışma bağımlılıkları — sürümler sabit (kararlar K-9; Parity ile aynı sürümler). Yükseltme ayrı iş: tek tek, testle.
+fastapi==0.141.1
+uvicorn==0.54.0
+psycopg[binary]==3.3.6
+psycopg-pool==3.3.3
+# Şifre özeti (T-13 oturum); sürüm Parity ile aynı
+bcrypt==5.0.0
+# Excel okuma: mizan içe aktarma (T-2) ve program şablonları; alt bağımlılığı da sabit
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+# Metinli PDF banka ekstresi (T-5 b): metin katmanı okuma; saf Python, alt bağımlılığı yok; sürüm Parity ile aynı
+pypdf==6.1.1
+# Görüntüden okuma (T-18): fotoğraf ve sayfa görüntüsü (Pillow), PDF sayfasını görüntüye çizme (pypdfium2; PDFium ikilisi pakette,
+# alt bağımlılığı yok). Okuma motoru (Tesseract) Python paketi değil: kurulum paketi taşır (kutu/arka-uc.Dockerfile). Sürümler Parity ile aynı
+Pillow==11.3.0
+pypdfium2==5.13.0
+# Yedek şifrelemesi (T-12 c; K-24): X25519, HKDF, AES-256-GCM — kendi şifrelememizi yazmayız; alt bağımlılıkları da sabit
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.12
+# GİB görünümü (T-51; K-84): faturanın kendi görünüm şablonu (XSLT) sunucuda uygulanır — Python'un kendi XSLT'si yok, tarayıcılar da
+# kaldırdı (Chrome 156'da XSLTProcessor yok). libxml2 ve libxslt tekerleğin içinde (MIT), lxml BSD; alt bağımlılığı yok. Şablon dosya ve
+# ağ erişimi kapalı çalışır (efatura/gorunum.py). 6.1.3: 02.09.2026
+lxml==6.1.3

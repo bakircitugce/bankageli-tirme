@@ -1,0 +1,34 @@
+# Gercek musteri verisi depoya girmez (Mehmet kurali: gercek veri commit edilmez)
+veri/gercek/
+
+# Calisma zamani ve gizli dosyalar
+*.log
+*.db
+*.sqlite
+.env
+.env.*
+# Şablon depoda kalır (gerçek değer taşımaz); üstteki kural onu da yutuyordu, 04.11.2026'ya kadar hiç commit edilmemişti
+!.env.example
+
+# Bagimliliklar ve onbellek
+node_modules/
+__pycache__/
+.venv/
+.pytest_cache/
+dist/
+
+# Yerel yapay zeka araci ayarlari (makineye ozel) ve Vite onbellegi
+.claude/
+.vite/
+*.pyc
+
+# Kutu: kuruluma ozel ayar
+kutu/.env
+
+# Yedekler (T-12 b): butun mukellef verisini tasir; depoya girmez
+yedekler/
+# T-12 c: ikinci yer gosterilmediyse compose'un bos yer tutucusu
+yedekler-ikinci-yer-gosterilmedi/
+
+# T-42 teslim paketi: yapılan zip ve yapım günlüğü (yüzlerce MB; depo dışı — sürüm dosyası olarak GitHub Releases)
+teslim/cikti/

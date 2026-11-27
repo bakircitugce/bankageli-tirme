@@ -1,0 +1,3 @@
+# Paket derlemesi (T-40, K-71): uygulama makine koduna (Nuitka, tek modül). Yalnız kutunun derleme aşamasında kurulur; pakete ve
+# geliştirme ortamına girmez. Bağımlılığı yok. Sürüm sabit; yükseltme ayrı iş: derlenmiş kodla bütün testler (AGENTS.md §4).
+nuitka==4.3.5

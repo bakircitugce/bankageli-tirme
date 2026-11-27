@@ -1,0 +1,29 @@
+# Constat — geliştirme kutusu: şimdilik yalnız veritabanı (kararlar K-6: her şey yerelde).
+# Pilot kurulumunda (T-12) arka uç, ekran ve kapı da buraya gelir (Parity'nin kutu/compose.yaml düzeni).
+#
+# Başlat:  docker compose -f kutu/compose.yaml up -d
+# Durdur:  docker compose -f kutu/compose.yaml down        (veri kalır; silmek için: down -v)
+# Kapı 5490: 5432 ve 5480 bu makinede başka projelerin.
+
+name: constat
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: constat
+      POSTGRES_USER: constat
+      POSTGRES_PASSWORD: ${VERITABANI_SIFRESI:-constat-gelistirme}
+    ports:
+      - "127.0.0.1:5490:5432"
+    volumes:
+      - veritabani:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U constat -d constat"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    restart: unless-stopped
+
+volumes:
+  veritabani: {}

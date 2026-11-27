@@ -1,0 +1,22 @@
+# Docker yapım bağlamına girmeyenler (T-12 a). 🔴 Gerçek mükellef verisi (veri/gercek) ve gizli bilgi (.env) hiçbir imaja,
+# yapım bağlamına bile girmez. Yerel ortamlar, önbellekler ve belgeler de gereksiz.
+# 🔴 yedekler/ (T-12 b) bütün mükellef verisini taşır: o da imaja ve yapım bağlamına girmez.
+.git
+.env
+.env.*
+!.env.example
+veri/gercek
+yedekler
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+arayuz/dist
+docs
+.claude
+# T-31: Geliştirici araçları (lisans anahtarı üretme) hiçbir imaja girmez
+araclar
+# T-42: teslim paketini yapan araçlar ve çıktısı (zip) hiçbir imaja girmez
+teslim

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Tasarım dili — "sakin lüks" (docs/tasarim/yon-2026-11-04.md): Inter arayüz yazısı, Instrument Serif yalnız büyük aksanlarda;
+   T-39 (Mehmet 22.11: "siyah mor gibi AI ile yapılmış hissi verme"; mavi, beyaz, yeşil, turkuaz): siyah yok — beyaz ray, mavi ana renk
+   (düğmeler, seçili etiketler), mavi giriş paneli; tek vurgu rengi, kısık durum renkleri; derinlik ince çizgi + hafif gölgeyle; 8 px ızgara; 150–200 ms geçişler.
+   Bütün ekranlar aynı sınıfları kullanır; değerler burada değişince hepsi birden değişir.
+   Özel sınıflar @utility ile tanımlı (Tailwind 4): hover:kart-ust gibi varyant alabilir; @apply yalnız yerleşik yardımcıları kullanır. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --color-ana: #2459d6;
+  --color-ana-koyu: #1d4aa8;
+  --color-ana-acik: #4f7dff;
+  --color-ana-yumusak: #e9eef8;
+  --color-vurgu: #3366f0;
+  --color-vurgu-koyu: #2a56cc;
+  --color-vurgu-yumusak: #e8eeff;
+  --color-zemin: #f5f6f9;
+  --color-cizgi: #e6e9f0;
+  --color-basari: #16794c;
+  --color-basari-yumusak: #e6f4ec;
+  --color-uyari: #b45309;
+  --color-uyari-yumusak: #fef3e2;
+  --color-hata: #b42318;
+  --color-hata-yumusak: #fdecea;
+  --color-bilgi: #1e5bae;
+  --color-bilgi-yumusak: #e8f0fb;
+  --color-slate-50: #f8f9fb;
+  --color-slate-100: #eff1f5;
+  --color-slate-200: #e3e7ee;
+  --color-slate-300: #cbd2dd;
+  --color-slate-400: #97a2b3;
+  --color-slate-500: #65718a;
+  --color-slate-600: #4b586f;
+  --color-slate-700: #364256;
+  --color-slate-800: #1f2a3c;
+  --color-slate-900: #0f172a;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --shadow-kart: 0 1px 2px 0 rgb(16 24 40 / 0.04), 0 1px 1px 0 rgb(16 24 40 / 0.02);
+  --shadow-kart-ust: 0 2px 4px 0 rgb(16 24 40 / 0.04), 0 14px 28px -14px rgb(16 24 40 / 0.2);
+  --shadow-dugme: 0 1px 2px 0 rgb(16 24 40 / 0.14), inset 0 1px 0 0 rgb(255 255 255 / 0.1);
+  --shadow-acilir: 0 4px 6px -2px rgb(16 24 40 / 0.06), 0 16px 40px -12px rgb(16 24 40 / 0.22);
+}
+
+body {
+  @apply bg-zemin text-slate-800 antialiased;
+  font-feature-settings: "cv11", "calt";
+}
+
+h1,
+h2,
+h3 {
+  @apply tracking-tight;
+}
+
+/* Kart: her ekranın yapı taşı — ince çizgi + hafif gölge. kart-ust tıklanabilir kart: hover'da 1 px kalkar. */
+@utility kart {
+  @apply rounded-2xl border border-cizgi bg-white shadow-kart;
+}
+@utility kart-ust {
+  @apply rounded-2xl border border-cizgi bg-white shadow-kart transition-all duration-150 hover:-translate-y-px hover:border-slate-300 hover:shadow-kart-ust;
+}
+
+/* Düğmeler: ana (mavi; T-39 öncesi lacivert), ikincil (beyaz, çizgili), yumuşak (zeminsiz), başarı, tehlike. Boyut küçültmek için px-3 py-1.5 text-xs eklenir. */
+@utility dugme-ana {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ana px-4 py-2 text-sm font-medium text-white shadow-dugme transition-colors duration-150 hover:bg-ana-koyu focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-vurgu/25 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility dugme-ikincil {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-kart transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-vurgu/25 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility dugme-yumusak {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-vurgu/25 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility dugme-basari {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-basari px-4 py-2 text-sm font-medium text-white shadow-dugme transition-colors duration-150 hover:brightness-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-basari/30 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility dugme-tehlike {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-hata px-4 py-2 text-sm font-medium text-white shadow-dugme transition-colors duration-150 hover:brightness-95 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-hata/30 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Form alanları: 40 px yükseklik, ince çizgi, odakta vurgu halkası. Etiket cümle düzeni. */
+@utility alan {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-kart transition-colors duration-150 placeholder:text-slate-400 hover:border-slate-300 focus:border-vurgu focus:outline-none focus:ring-[3px] focus:ring-vurgu/20;
+}
+@utility etiket {
+  @apply mb-1.5 block text-[13px] font-medium text-slate-600;
+}
+
+/* Rozet: durum ve etiket. */
+@utility rozet {
+  @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+/* Tek-aralıklı kod ve sayılar (hesap kodu, VKN, IBAN) — hep aynı ölçü. */
+@utility kod {
+  @apply font-mono text-[12.5px] tabular-nums tracking-tight text-slate-500;
+}
+
+/* Giriş panelinin zemini: mavi + sol üstte yumuşak turkuaz ışık (T-39; eskiden siyaha yakın lacivert). */
+@utility giris-zemin {
+  background-image: radial-gradient(60% 50% at 20% 10%, rgb(20 184 166 / 0.35) 0%, rgb(20 184 166 / 0) 70%), linear-gradient(180deg, #2c62d4 0%, #2453b8 60%, #1f4aa5 100%);
+}
+
+/* T-53 (K-86): "Yazdır" yalnız belge bölmesini basar (onay/yazdir.ts gövdeye sınıfı yalnız yazdırma süresince koyar; başka sayfaların
+   yazdırılması etkilenmez). */
+@media print {
+  body.yazdir-belge * { visibility: hidden; }
+  body.yazdir-belge [data-yazdir], body.yazdir-belge [data-yazdir] * { visibility: visible; }
+  body.yazdir-belge [data-yazdir] { position: absolute; left: 0; top: 0; width: 100%; }
+}
